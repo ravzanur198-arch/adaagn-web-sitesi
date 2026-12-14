@@ -9,16 +9,23 @@
 <body>
     <!-- ÜST MENÜ (index.html ile aynı, sadece 'Hakkımızda' aktif) -->
     <header class="ust-menu">
-        <div class="konteyner menu-duzeni">
-            <a href="index.html" class="logo">
-                <img src="img/agn logo (1).png" alt="ADA AGN YAPI">
-            </a>
-            <div class="sag-alan">
-                <nav class="nav-linkler">
-                    <a href="index.html">Ana Sayfa</a>
-                    <a href="projeler.html">Projelerimiz</a>
-                </nav>
-                <a href="siziarayalim.html" class="btn-arayalim">Sizi Arayalım</a>
+  <div class="konteyner menu-duzeni">
+    <a href="index.html" class="logo">
+      <img src="img/agn logo.png" alt="ADA AGN Yapı">
+    </a>
+
+    <!-- Mobil Hamburger Butonu (Bilgisayarda gizlidir) -->
+    <input type="checkbox" id="mobil-menu-ac" class="menu-checkbox">
+    <label for="mobil-menu-ac" class="hamburger-btn">&#9776;</label>
+
+    <!-- Sağ Alan (Mobilde açılır kapanır kutuya dönüşür) -->
+    <div class="sag-alan">
+      <ul class="nav-linkler">
+        <li><a href="index.html" class="aktif">Ana Sayfa</a></li>
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="projeler.html">Projelerimiz</a></li>
+      </ul>
+      <a href="siziarayalim.html" class="btn-arayalim">Sizi Arayalım</a>
                 <div class="sosyal-ikonlar">
                      <!-- WhatsApp İkonu -->
     <a href="https://wa.me/905327815461" target="_blank" title="WhatsApp">

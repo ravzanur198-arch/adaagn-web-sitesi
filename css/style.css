@@ -1,15 +1,21 @@
 /* Temel Sıfırlama ve Renkler */
 :root {
     --ana-renk: #1e293b;      /* Koyu lacivert/antrasit */
-    --vurgu-renk:#dc2626;    /* İnşaat/kurumsal turuncu-altın tonu */
+    --vurgu-renk: #dc2626;    /* Kurumsal kırmızı */
     --acik-gri: #f8fafc;
     --koyu-yazi: #334155;
     --beyaz: #ffffff;
 }
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+    width: 100%;
 }
 
 body {
@@ -20,6 +26,7 @@ body {
     flex-direction: column;
     min-height: 100vh;
 }
+
 .konteyner {
     max-width: 1200px;
     margin: 0 auto;
@@ -27,22 +34,29 @@ body {
     width: 100%;
 }
 
-/* HEADER (ÜST MENÜ) */
+/* =========================================
+   2. HEADER (ÜST MENÜ)
+   ========================================= */
 .ust-menu {
     background-color: var(--beyaz);
     border-bottom: 1px solid #e2e8f0;
     padding: 15px 0;
 }
+
 .menu-duzeni {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
 .logo img {
-    height: 80px; /* Logonun yüksekliğini buradan ayarlayabilirsin */
+    height: 80px;
     display: block;
 }
+
 .sag-alan {
     display: flex;
     align-items: center;
@@ -75,51 +89,77 @@ body {
     border-radius: 5px;
     font-weight: 600;
     font-size: 14px;
+    transition: opacity 0.3s;
 }
+
+.btn-arayalim:hover {
+    opacity: 0.9;
+}
+
 .sosyal-ikonlar {
     display: flex;
-    flex-direction: row;
     align-items: center;
     gap: 10px;
 }
+
 .sosyal-ikonlar a {
-    width: 34px;
-    height: 34px;
-    background-color: var(--ana-renk); /* İçi dolu antrasit */
-    border: 1.5px solid var(--ana-renk);
-    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    background-color: transparent;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: var(--ana-renk);
     transition: all 0.3s ease;
 }
 
 .sosyal-ikonlar a:hover {
-    background-color: var(--ana-renk);
+    background-color: var(--vurgu-renk);
     border-color: var(--vurgu-renk);
     color: #ffffff;
     transform: translateY(-2px);
 }
 
-/* ORTA ALAN (HERO) */
-/* ANA VİTRİN VE PROJELER BÖLÜMÜ */
-/* PROJELER Başlığının Altına Kurumsal Kırmızı Vurgu Çizgisi */
+.menu-checkbox,
+.hamburger-btn {
+    display: none;
+}
+
+/* =========================================
+   3. ANA SAYFA - PROJELER VİTRİNİ
+   ========================================= */
 .ana-vitrin {
-   padding: 55px 0 65px 0;
+    padding: 55px 0 65px 0;
     background: linear-gradient(180deg, #f8fafc 0%, #e9eef5 100%);
     text-align: center;
     position: relative;
 }
+
 .vitrin-baslik {
-    font-size: 36px;
-    font-weight: 400;
-    letter-spacing: 4px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 3px;
     color: var(--ana-renk);
     margin-bottom: 45px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 14px;
 }
 
-/* YATAY KAYDIRMALI YUVARLAK GALERİ */
+.vitrin-baslik::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background-color: var(--vurgu-renk);
+    border-radius: 2px;
+}
+
 .galeri-cerceve {
     position: relative;
     display: flex;
@@ -134,25 +174,25 @@ body {
     scroll-behavior: smooth;
     padding: 20px 30px;
     width: 100%;
-    scrollbar-width: none; /* Firefox scrollbar gizle */
+    scrollbar-width: none;
 }
 
 .yuvarlak-galeri::-webkit-scrollbar {
-    display: none; /* Chrome/Safari scrollbar gizle */
+    display: none;
 }
 
-/* Büyük Yuvarlak Kartlar (Çizimdeki gibi hafif iç içe ve büyük) */
+/* Mimari Dikdörtgen Proje Kartları */
 .daire-kart {
-    flex: 0 0 320px; /* Daire genişliği - oldukça büyük */
-    height: 320px;    /* Daire yüksekliği */
-    border-radius: 50%;
+    flex: 0 0 380px;
+    height: 270px;
+    border-radius: 6px;
     overflow: hidden;
     position: relative;
-    margin-left: -25px; /* Çizimdeki halkaların kesişme efekti */
-    border: 6px solid #5b616a;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    margin-left: 20px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
     scroll-snap-align: center;
-    transition: transform 0.35s ease, z-index 0.35s;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
     text-decoration: none;
 }
 
@@ -161,7 +201,8 @@ body {
 }
 
 .daire-kart:hover {
-    transform: scale(1.07);
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
     z-index: 10;
 }
 
@@ -170,56 +211,61 @@ body {
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.5s ease;
 }
 
-/* Üzerine gelince çıkan proje ismi */
+.daire-kart:hover img {
+    transform: scale(1.04);
+}
+
 .proje-etiket {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(30, 41, 59, 0.85);
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.65), transparent);
     color: #ffffff;
-    padding: 12px 24px 20px 24px; /* Alt boşluğu (20px) ve yan boşlukları (24px) artırdık */
-    font-size: 13px; /* Tek satır uzun isimlerin sığması için ideal boyut */
-    font-weight: 500;
+    padding: 28px 18px 14px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
     line-height: 1.3;
-    opacity: 0;
-    transition: opacity 0.3s;
+    transition: background 0.3s ease;
 }
 
 .daire-kart:hover .proje-etiket {
-    opacity: 1;
+    background: linear-gradient(to top, rgba(185, 28, 28, 0.95), rgba(15, 23, 42, 0.8));
 }
 
-/* Sağ - Sol Kaydırma Okları */
 .kaydir-btn {
-    background-color: var(--ana-renk);
-    color: #ffffff;
-    border: none;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    font-size: 20px;
+    background-color: #ffffff;
+    color: var(--ana-renk);
+    border: 1px solid #cbd5e1;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: 700;
     cursor: pointer;
     z-index: 20;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
-    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
 }
 
 .kaydir-btn:hover {
     background-color: var(--vurgu-renk);
+    border-color: var(--vurgu-renk);
+    color: #ffffff;
+    transform: scale(1.05);
 }
 
-/* KONUT VE TİCARİ BÜYÜK KUTULARI */
-.kategori-kutulari {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-}
-
-/* KONUT VE TİCARİ BÜYÜK KUTULARI */
+/* =========================================
+   4. KONUT VE TİCARİ KATEGORİ KUTULARI
+   ========================================= */
 .kategori-kutulari {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -229,7 +275,7 @@ body {
 .kategori-kart {
     height: 220px;
     border-radius: 12px;
-    background-color: #5b616a; /* Mevcut koyu gri-antrasit rengin */
+    background-color: #5b616a;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -240,29 +286,26 @@ body {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* Arka Plan Eskiz Katmanı (Yazıları etkilemeden sadece görseli silikleştirir) */
 .kategori-kart::before {
     content: "";
     position: absolute;
     inset: 0;
     background-size: cover;
     background-position: center;
-    opacity: 0.14; /* Çizgilerin görünürlük oranı (0.08 ile 0.22 arası oynayabilirsin) */
-    filter: invert(1); /* Siyah çizgileri beyaz eskize çevirir, koyu zeminde çok şık durur */
-    mix-blend-mode: screen; /* Beyaz arka planı tamamen yok edip sadece çizgileri bırakır */
+    opacity: 0.14;
+    filter: invert(1);
+    mix-blend-mode: screen;
     transition: transform 0.4s ease, opacity 0.3s ease;
 }
 
-/* Konut ve Ticari Görselleri */
 .konut-kutu::before {
-    background-image: url('../img/konut\ arka\ plan.webp');
+    background-image: url('../img/konut arka plan.webp');
 }
 
 .ticari-kutu::before {
-    background-image: url('../img/ticari\ arka\ plan.webp');
+    background-image: url('../img/ticari arka plan.webp');
 }
 
-/* Fareyle üzerine gelince hafif yakınlaşma ve belirginleşme efekti */
 .kategori-kart:hover {
     transform: translateY(-6px);
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
@@ -273,7 +316,6 @@ body {
     opacity: 0.22;
 }
 
-/* Yazıların görselin üstünde net kalması için */
 .kategori-icerik {
     position: relative;
     z-index: 2;
@@ -294,39 +336,9 @@ body {
     letter-spacing: 1px;
 }
 
-.kategori-kart:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
-}
-
-.kategori-icerik h2 {
-    color: #ffffff;
-    font-size: 32px;
-    letter-spacing: 3px;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-
-.kategori-icerik span {
-    color: #e2e8f0;
-    font-size: 15px;
-    letter-spacing: 1px;
-}
-
-/* MOBİL UYUMLULUK */
-@media (max-width: 768px) {
-    .daire-kart {
-        flex: 0 0 240px;
-        height: 240px;
-        margin-left: -15px;
-    }
-    .kategori-kutulari {
-        grid-template-columns: 1fr;
-    }
-    .kategori-kart {
-        height: 160px;
-    }
-}
+/* =========================================
+   5. HAKKIMIZDA SAYFASI
+   ========================================= */
 .hakkimizda-sade {
     background-color: #f4f5f7;
     padding: 75px 0 85px 0;
@@ -334,30 +346,27 @@ body {
 
 .hakkimizda-3-sutun {
     display: grid;
-    grid-template-columns: 0.7fr 1.6fr 0.9fr; /* Sol dar, orta geniş, sağ fotoğraf */
+    grid-template-columns: 0.7fr 1.6fr 0.9fr;
     gap: 45px;
     align-items: start;
 }
 
-/* 1. Sol Sütun */
 .hk-sol h1 {
     font-size: 26px;
     font-weight: 500;
-    color: var(--vurgu-renk); /* Kurumsal Kırmızı */
+    color: var(--vurgu-renk);
     margin-bottom: 6px;
 }
 
 .hk-sol span {
     font-size: 14px;
     color: #64748b;
-    font-weight: 400;
 }
 
-/* 2. Orta Sütun */
 .hk-orta h2 {
     font-size: 28px;
     font-weight: 600;
-    color: var(--ana-renk); /* Koyu Antrasit */
+    color: var(--ana-renk);
     line-height: 1.3;
     margin-bottom: 24px;
 }
@@ -369,7 +378,6 @@ body {
     margin-bottom: 18px;
 }
 
-/* 3. Sağ Sütun Görsel */
 .hk-sag img {
     width: 100%;
     height: 440px;
@@ -377,429 +385,21 @@ body {
     display: block;
 }
 
-/* FOOTER (ALT BİLGİ) */
-/* ORTAK FOOTER TASARIMI (DÜZ ZEMİN + YARIM SİYAH ÇİZGİ) */
-.ortak-footer {
-    background-color: #ffffff; /* Tamamen düz, opak beyaz arka plan */
-    color: #1e293b;
-    padding: 0 0 60px 0;
-    margin-top: 0; /* Üstteki içerikle arasına ferah boşluk bırakır */
-}
-
-/* Yarım Siyah Ayırıcı Çizgi */
-.yarim-cizgi {
-    width: 95%;
-    height: 1px; /* Rengin kendini göstermesi için 1px yerine 1.5px daha net durur */
-    background-color: black;
-    margin: 0 auto 45px auto;
-}
-
-.footer-icerik {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 120px; /* Sol slogan ile sağdaki metin arasındaki boşluk */
-}
-
-/* Sol İkon ve Slogan */
-
-.slogan-ikon {
-    height: 90px;
-    width: auto;
-}
-
-.slogan-metin {
-    display: flex;
-    flex-direction: column;
-    font-size: 26px;
-    font-weight: 400;
-    line-height: 1.2;
-    color: #0f172a;
-}
-
-/* Sağ Metin ve Detay Linki */
-.sag-aciklama {
-    max-width: 560px;
-}
-
-.sag-aciklama p {
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.7;
-    color: #334155;
-    margin-bottom: 16px;
-}
-
-.detay-link {
-    display: inline-block;
-    color:var(--vurgu-renk);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 1px;
-    border-bottom: 2px solid transparent;
-    transition: border-color 0.3s, opacity 0.3s;;
-}
-
-.detay-link:hover {
-    border-bottom: 2px solid var(--vurgu-renk);
-    opacity: 0.85;
-}
-/* MOBİL İÇİN KOMPAKT VE YATAY KAYDIRMALI DÜZEN */
-@media (max-width: 768px) {
-    html, body {
-        overflow-x: hidden;
-        width: 100%;
-    }
-
-    .konteyner {
-        width: 100%;
-        padding: 0 12px;
-    }
-
-    /* 1. ÜST MENÜYÜ KÜÇÜLT VE KOMPAKT YAP (Kocaman görünmesin) */
-    .menu-duzeni {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px 0;
-        gap: 8px;
-    }
-
-    .logo img {
-        height: 40px; /* Logoyu telefona uygun kibar boyuta çektik */
-    }
-
-    .sag-alan {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 8px;
-        width: auto;
-    }
-
-    /* Menü linklerini ve butonu küçült */
-    .nav-linkler {
-        gap: 10px;
-        order: 3; /* Linkleri alt ince şeride alır, üst satırda Logo + Buton + İkonlar yan yana durur */
-        width: 100%;
-        justify-content: center;
-        border-top: 1px solid #f1f5f9;
-        padding-top: 8px;
-        margin-top: 4px;
-    }
-
-    .nav-linkler a {
-        font-size: 13px;
-    }
-
-    .btn-arayalim {
-        padding: 6px 12px;
-        font-size: 12px;
-    }
-
-    .sosyal-ikonlar {
-        gap: 5px;
-    }
-
-    .sosyal-ikonlar a {
-        width: 28px;
-        height: 28px;
-    }
-
-    .sosyal-ikonlar svg {
-        width: 13px;
-        height: 13px;
-    }
-
-    /* 2. LAPTOPTAKİ GİBİ YANYANA VE PARMAKLA KAYDIRILAN GALERİ */
-    .ana-vitrin {
-        padding: 30px 0 40px 0;
-    }
-
-    .vitrin-baslik {
-        font-size: 24px;
-        letter-spacing: 3px;
-        margin-bottom: 20px;
-    }
-
-    .galeri-cerceve {
-        margin-bottom: 35px;
-    }
-
-    .yuvarlak-galeri {
-        padding: 15px 10px;
-        /* Parmakla akıcı dokunmatik kaydırma (iOS ve Android) */
-        -webkit-overflow-scrolling: touch;
-        touch-action: pan-x;
-        scroll-snap-type: x proximity; /* Parmağı bırakınca takılmadan akıcı kayar */
-    }
-
-    /* Laptoptaki gibi aynı anda 2-3 daire yan yana görünsün */
-    .daire-kart {
-        flex: 0 0 155px;
-        height: 155px;
-        margin-left: -14px;
-        border-width: 4px;
-    }
-
-    /* Mobilde parmakla kaydırma olacağı için okları küçült veya gizle */
-    .kaydir-btn {
-        width: 32px;
-        height: 32px;
-        font-size: 14px;
-    }
-    /* Telefonda proje isimleri gizli kalmasın, alt şeritte sürekli görünsün */
-    .proje-etiket {
-        opacity: 1;
-        font-size: 10px;
-        padding: 6px 16px 12px 16px;
-        background: rgba(30, 41, 59, 0.88);
-    }
-
-    /* Dokunma anında hafif basılma hissi */
-    .daire-kart:active {
-        transform: scale(0.96);
-    }
-
-    /* 3. KONUT & TİCARİ KUTULARI YANYANA KALSIN */
-    .kategori-kutulari {
-        grid-template-columns: 1fr 1fr; /* Alt alta değil, laptoptaki gibi yan yana */
-        gap: 12px;
-    }
-
-    .kategori-kart {
-        height: 120px;
-        border-radius: 8px;
-    }
-
-    .kategori-icerik h2 {
-        font-size: 18px;
-        letter-spacing: 1.5px;
-        margin-bottom: 4px;
-    }
-
-    .kategori-icerik span {
-        font-size: 11px;
-    }
-
-    /* 4. ALT ALAN (FOOTER) */
-    .yarim-cizgi {
-        width: 85%;
-        margin-bottom: 25px;
-    }
-
-    .footer-icerik {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 15px;
-    }
-
-    .sag-aciklama p {
-        font-size: 14px;
-    }
-}
-.iletisim-sayfa {
-    background: linear-gradient(180deg, #f8fafc 0%, #e9eef5 100%);
-    padding: 55px 0 75px 0;
-}
-
-.iletisim-ust-baslik {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.iletisim-ust-baslik h1 {
-    font-size: 32px;
-    font-weight: 500;
-    letter-spacing: 4px;
-    color: var(--ana-renk);
-}
-
-.baslik-cizgi {
-    width: 65px;
-    height: 3px;
-    background-color: var(--vurgu-renk);
-    margin: 14px auto 16px auto;
-}
-
-.iletisim-ust-baslik p {
-    max-width: 600px;
-    margin: 0 auto;
-    color: var(--koyu-yazi);
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-/* Form Ana Kartı */
-.form-kapsayici {
-    max-width: 780px;
-    margin: 0 auto;
-    background-color: #ffffff;
-    padding: 40px 45px;
-    border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(30, 41, 59, 0.08);
-    border-top: 4px solid var(--ana-renk);
-}
-
-.form-satir-iki {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.form-grup {
-    margin-bottom: 20px;
-    text-align: left;
-}
-
-.form-grup label {
-    display: block;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ana-renk);
-    margin-bottom: 7px;
-}
-
-/* Input ve Textarea Ortak Tasarım */
-.mail-formu input[type="text"],
-.mail-formu input[type="tel"],
-.mail-formu input[type="email"],
-.mail-formu textarea {
-    width: 100%;
-    padding: 12px 15px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 7px;
-    font-family: inherit;
-    font-size: 14.5px;
-    color: var(--ana-renk);
-    background-color: #f8fafc;
-    transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
-}
-
-/* Silik yer tutucu (Placeholder) rengi */
-.mail-formu input::placeholder,
-.mail-formu textarea::placeholder {
-    color: #94a3b8;
-    font-style: italic;
-}
-
-/* Kutuya tıklanınca odak efekti */
-.mail-formu input:focus,
-.mail-formu textarea:focus {
-    outline: none;
-    border-color: var(--vurgu-renk);
-    background-color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
-}
-
-.mail-formu textarea {
-    resize: vertical;
-    min-height: 140px;
-    line-height: 1.6;
-}
-
-/* Ek Dosya Seçme Alanı */
-.dosya-kutusu {
-    border: 1.5px dashed #94a3b8;
-    background-color: #f8fafc;
-    padding: 14px 16px;
-    border-radius: 7px;
-    transition: border-color 0.25s;
-}
-
-.dosya-kutusu:hover {
-    border-color: var(--ana-renk);
-}
-
-.dosya-kutusu input[type="file"] {
-    width: 100%;
-    font-size: 13.5px;
-    color: var(--koyu-yazi);
-    cursor: pointer;
-}
-
-/* Dosya Seç Butonunu Antrasit Yap */
-.dosya-kutusu input[type="file"]::file-selector-button {
-    background-color: var(--ana-renk);
-    color: #ffffff;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 5px;
-    font-size: 13px;
-    font-weight: 500;
-    margin-right: 12px;
-    cursor: pointer;
-    transition: background-color 0.25s;
-}
-
-.dosya-kutusu input[type="file"]::file-selector-button:hover {
-    background-color: #334155;
-}
-
-/* Gönder Butonu */
-.form-alt {
-    text-align: right;
-    margin-top: 10px;
-}
-
-.btn-gonder {
-    background-color: var(--vurgu-renk);
-    color: #ffffff;
-    border: none;
-    padding: 14px 32px;
-    border-radius: 6px;
-    font-size: 14.5px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.2s;
-}
-
-.btn-gonder:hover {
-    background-color: var(--ana-renk);
-    transform: translateY(-2px);
-}
-
-/* İletişim Formu Mobil Uyum */
-@media (max-width: 768px) {
-    .iletisim-sayfa {
-        padding: 35px 0 50px 0;
-    }
-
-    .form-kapsayici {
-        padding: 25px 20px;
-    }
-
-    .form-satir-iki {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .form-alt {
-        text-align: center;
-    }
-
-    .btn-gonder {
-        width: 100%;
-    }
-}
+/* =========================================
+   6. PROJELERİMİZ SAYFASI
+   ========================================= */
 .projeler-sayfa {
-    background-color: #ffffff;
+    background-color: #f4f5f7;
     padding: 65px 0 85px 0;
 }
 
 .projeler-duzeni {
     display: grid;
-    grid-template-columns: 220px 1fr; /* Solda 220px menü, sağda kalan tüm alan */
+    grid-template-columns: 220px 1fr;
     gap: 50px;
     align-items: start;
 }
 
-/* Sol Menü */
 .projeler-sol-menu h1 {
     font-size: 26px;
     font-weight: 600;
@@ -810,8 +410,6 @@ body {
 
 .kategori-listesi {
     list-style: none;
-    padding: 0;
-    margin: 0;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -821,7 +419,6 @@ body {
     text-decoration: none;
     font-size: 16px;
     color: #64748b;
-    font-weight: 400;
     transition: all 0.25s ease;
     display: inline-block;
 }
@@ -831,13 +428,11 @@ body {
     transform: translateX(4px);
 }
 
-/* Aktif olan kategori (Kırmızı ve hafif kalın) */
 .kategori-listesi a.secili {
     color: var(--vurgu-renk);
     font-weight: 600;
 }
 
-/* Sağ 3 Sütunlu Proje Kartları */
 .projeler-sag-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -856,9 +451,9 @@ body {
 
 .proje-resim-alan {
     width: 100%;
-    aspect-ratio: 4 / 3; /* Tüm kartların fotoğrafı aynı oranda düzenli durur */
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    background-color: #f1f5f9;
+    background-color: #e2e8f0;
     margin-bottom: 12px;
 }
 
@@ -891,68 +486,15 @@ body {
     color: #64748b;
     display: block;
 }
-.projeler-sayfa {
-    background-color: #f4f5f7; /* #ffffff yerine bunu yaz */
-    padding: 65px 0 85px 0;
-}
-.proje-detay-sayfa {
-    background-color: #f4f5f7; /* #ffffff yerine bunu yaz */
-    padding: 55px 0 85px 0;
-}
 
-/* Projeler Sayfası Mobil Uyum */
-@media (max-width: 768px) {
-    .projeler-sayfa {
-        padding: 35px 0 50px 0;
-    }
-
-    .projeler-duzeni {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-
-    /* Mobilde sol menü yatay sekmeye dönüşsün */
-    .kategori-listesi {
-        flex-direction: row;
-        gap: 18px;
-        border-bottom: 1px solid #e2e8f0;
-        padding-bottom: 12px;
-    }
-
-    .projeler-sag-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-}
-/* Mobil Uyum */
-@media (max-width: 768px) {
-    .hakkimizda-sade {
-        padding: 40px 0 50px 0;
-    }
-
-    .hakkimizda-3-sutun {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .hk-orta h2 {
-        font-size: 22px;
-    }
-
-    .hk-sag img {
-        height: 300px;
-    }
-}
 /* =========================================
-   PROJE DETAY SAYFASI (SAF CSS GALERİ)
+   7. PROJE DETAY SAYFASI
    ========================================= */
-
 .proje-detay-sayfa {
     background-color: #f4f5f7;
     padding: 55px 0 85px 0;
 }
 
-/* Üst Satır: Geri Oku ve Başlık */
 .detay-ust-bar {
     display: flex;
     align-items: center;
@@ -979,7 +521,6 @@ body {
     color: var(--ana-renk);
 }
 
-/* İki Sütunlu Yerleşim (Solda Bilgiler, Sağda Galeri) */
 .detay-iki-sutun {
     display: grid;
     grid-template-columns: 1fr 1.45fr;
@@ -987,7 +528,6 @@ body {
     align-items: start;
 }
 
-/* Sol Bilgi Satırları */
 .detay-sol-bilgi {
     display: flex;
     flex-direction: column;
@@ -1010,19 +550,6 @@ body {
     line-height: 1.65;
 }
 
-/* Sağ Oklu Galeri (JavaScript Olmadan Kaydırma) */
-.galeri-cerceve {
-    display: flex;
-    overflow-x: hidden; /* Yatay taşmayı gizler, sadece tıklanan #foto gelir */
-    scroll-behavior: smooth;
-    border-radius: 6px;
-    background-color: #e2e8f0;
-}
-
-.galeri-cerceve::-webkit-scrollbar {
-    display: none;
-}
-
 .slayt {
     position: relative;
     min-width: 100%;
@@ -1036,18 +563,17 @@ body {
     display: block;
 }
 
-/* Sağ ve Sol Ok Butonları */
 .ok-sol,
 .ok-sag {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
     text-decoration: none;
-    background-color: rgba(30, 41, 59, 0.65);
+    background-color: rgba(30, 41, 59, 0.7);
     color: #ffffff;
     width: 42px;
     height: 42px;
-    border-radius: 50%;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1063,18 +589,439 @@ body {
 .ok-sol { left: 16px; }
 .ok-sag { right: 16px; }
 
-/* Mobil Uyum */
+/* =========================================
+   8. SİZİ ARAYALIM (İLETİŞİM FORMU)
+   ========================================= */
+.iletisim-sayfa {
+    background: linear-gradient(180deg, #f8fafc 0%, #e9eef5 100%);
+    padding: 55px 0 75px 0;
+}
+
+.iletisim-ust-baslik {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.iletisim-ust-baslik h1 {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: var(--ana-renk);
+}
+
+.baslik-cizgi {
+    width: 65px;
+    height: 3px;
+    background-color: var(--vurgu-renk);
+    margin: 14px auto 16px auto;
+}
+
+.iletisim-ust-baslik p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--koyu-yazi);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.form-kapsayici {
+    max-width: 780px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 40px 45px;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(30, 41, 59, 0.08);
+    border-top: 4px solid var(--ana-renk);
+}
+
+.form-satir-iki {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-grup {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-grup label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ana-renk);
+    margin-bottom: 7px;
+}
+
+.mail-formu input[type="text"],
+.mail-formu input[type="tel"],
+.mail-formu input[type="email"],
+.mail-formu textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--ana-renk);
+    background-color: #f8fafc;
+    transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+}
+
+.mail-formu input::placeholder,
+.mail-formu textarea::placeholder {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.mail-formu input:focus,
+.mail-formu textarea:focus {
+    outline: none;
+    border-color: var(--vurgu-renk);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.mail-formu textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.6;
+}
+
+.dosya-kutusu {
+    border: 1.5px dashed #94a3b8;
+    background-color: #f8fafc;
+    padding: 14px 16px;
+    border-radius: 7px;
+    transition: border-color 0.25s;
+}
+
+.dosya-kutusu:hover {
+    border-color: var(--ana-renk);
+}
+
+.dosya-kutusu input[type="file"] {
+    width: 100%;
+    font-size: 13.5px;
+    color: var(--koyu-yazi);
+    cursor: pointer;
+}
+
+.dosya-kutusu input[type="file"]::file-selector-button {
+    background-color: var(--ana-renk);
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-right: 12px;
+    cursor: pointer;
+    transition: background-color 0.25s;
+}
+
+.dosya-kutusu input[type="file"]::file-selector-button:hover {
+    background-color: #334155;
+}
+
+.form-alt {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.btn-gonder {
+    background-color: var(--vurgu-renk);
+    color: #ffffff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-gonder:hover {
+    background-color: var(--ana-renk);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   9. ORTAK FOOTER (ALT BİLGİ)
+   ========================================= */
+.ortak-footer {
+    background-color: #ffffff;
+    color: #1e293b;
+    padding: 0 0 60px 0;
+    margin-top: auto;
+}
+
+.yarim-cizgi {
+    width: 95%;
+    height: 1px;
+    background-color: #cbd5e1;
+    margin: 0 auto 45px auto;
+}
+
+.footer-icerik {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 120px;
+}
+
+.slogan-ikon {
+    height: 90px;
+    width: auto;
+}
+
+.slogan-metin {
+    display: flex;
+    flex-direction: column;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #0f172a;
+}
+
+.sag-aciklama {
+    max-width: 560px;
+}
+
+.sag-aciklama p {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 16px;
+}
+
+.detay-link {
+    display: inline-block;
+    color: var(--vurgu-renk);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, opacity 0.3s;
+}
+
+.detay-link:hover {
+    border-bottom: 2px solid var(--vurgu-renk);
+    opacity: 0.85;
+}
+
+/* =========================================
+   10. TEK VE TEMİZ MOBİL UYUMLULUK (<= 768px)
+   ========================================= */
 @media (max-width: 768px) {
-    .proje-detay-sayfa {
-        padding: 35px 0 55px 0;
+    .konteyner {
+        padding: 0 15px;
     }
 
-    .detay-iki-sutun {
+    /* Üst Menü & Hamburger */
+    .ust-menu {
+        position: relative;
+        padding: 12px 15px;
+    }
+
+    .menu-duzeni {
+        padding: 0;
+    }
+
+    .logo img {
+        height: 46px;
+    }
+
+    .hamburger-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+        color: var(--ana-renk);
+        border: 1.5px solid #cbd5e1;
+        border-radius: 6px;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .sag-alan {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 16px;
+        border-bottom: 2px solid var(--vurgu-renk);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        z-index: 999;
+    }
+
+    .menu-checkbox:checked ~ .sag-alan {
+        display: flex;
+    }
+
+    .nav-linkler {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .nav-linkler li {
+        width: 100%;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 10px;
+    }
+
+    .btn-arayalim {
+        width: 100%;
+        text-align: center;
+    }
+
+    .sosyal-ikonlar {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    /* Ana Vitrin & Proje Kartları */
+    .ana-vitrin {
+        padding: 35px 0 45px 0;
+    }
+
+    .vitrin-baslik {
+        font-size: 24px;
+        margin-bottom: 28px;
+    }
+
+    .galeri-cerceve {
+        padding: 0 4px;
+        margin-bottom: 35px;
+    }
+
+    .yuvarlak-galeri {
+        padding: 10px 6px;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+    }
+
+    .daire-kart {
+        flex: 0 0 82%;
+        height: 215px;
+        margin-left: 12px;
+    }
+
+    .kaydir-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    /* Konut & Ticari Alt Alta */
+    .kategori-kutulari {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 16px;
+    }
+
+    .kategori-kart {
+        height: 150px;
+    }
+
+    .kategori-icerik h2 {
+        font-size: 24px;
+    }
+
+    /* Kompakt Footer */
+    .ortak-footer {
+        padding: 0 0 22px 0;
+    }
+
+    .yarim-cizgi {
+        width: 85%;
+        margin-bottom: 18px;
+    }
+
+    .footer-icerik {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        padding: 0 20px;
+    }
+
+    .slogan-ikon {
+        height: 36px;
+    }
+
+    .slogan-metin {
+        font-size: 15px;
+    }
+
+    .sag-aciklama p {
+        font-size: 13px;
+        line-height: 1.45;
+        margin-bottom: 8px;
+    }
+    .detay-link {
+        font-size: 13px;
+    }
+
+    /* Alt Sayfalar Mobil Uyum */
+    .hakkimizda-sade,
+    .projeler-sayfa,
+    .proje-detay-sayfa,
+    .iletisim-sayfa {
+        padding: 35px 0 50px 0;
+    }
+
+    .hakkimizda-3-sutun,
+    .projeler-duzeni,
+    .detay-iki-sutun,
+    .form-satir-iki {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hk-orta h2 {
+        font-size: 22px;
+    }
+
+    .hk-sag img {
+        height: 280px;
+    }
+
+    .kategori-listesi {
+        flex-direction: row;
+        gap: 18px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 12px;
+    }
+
+    .projeler-sag-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
     }
 
     .slayt {
-        height: 290px;
+        height: 270px;
+    }
+
+    .form-kapsayici {
+        padding: 25px 18px;
+    }
+
+    .form-alt {
+        text-align: center;
+    }
+
+    .btn-gonder {
+        width: 100%;
     }
 }
