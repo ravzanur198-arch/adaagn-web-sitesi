@@ -549,6 +549,13 @@ body {
     color: var(--ana-renk);
     line-height: 1.65;
 }
+/* Proje Detay Galerisi Taşma Engelleme */
+.detay-iki-sutun .galeri-cerceve {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    border-radius: 6px;
+    margin-bottom: 0;
+}
 
 .slayt {
     position: relative;
@@ -812,6 +819,7 @@ body {
     border-bottom: 2px solid var(--vurgu-renk);
     opacity: 0.85;
 }
+
 
 /* =========================================
    10. TEK VE TEMİZ MOBİL UYUMLULUK (<= 768px)
